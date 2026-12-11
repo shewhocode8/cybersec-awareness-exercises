@@ -24,6 +24,29 @@ var SHEET_TABS = {
   }
 };
 
+var OPTIONAL_SPREADSHEET_ID = '1iln_DNDUvsLZqM8wM7V9ZI0XDJE70zSKY8dywnfuuoM'; // Optional: paste your Sheet ID if using a standalone script
+
+function getTargetSpreadsheet_() {
+  if (OPTIONAL_SPREADSHEET_ID) {
+    return SpreadsheetApp.openById(OPTIONAL_SPREADSHEET_ID);
+  }
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (ss) return ss;
+
+  var props = PropertiesService.getScriptProperties();
+  var savedId = props.getProperty('TARGET_SHEET_ID');
+  if (savedId) {
+    try {
+      return SpreadsheetApp.openById(savedId);
+    } catch (err) {
+      // Previously linked spreadsheet missing — recreate below
+    }
+  }
+  ss = SpreadsheetApp.create('Cybersecurity Training Results');
+  props.setProperty('TARGET_SHEET_ID', ss.getId());
+  return ss;
+}
+
 function getOrCreateTab_(ss, key) {
   var cfg = SHEET_TABS[key];
   if (!cfg) throw new Error('Unknown exercise key: ' + key);
@@ -68,7 +91,7 @@ function doPost(e) {
     var raw = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     var data = JSON.parse(raw);
     var ex = String(data.exercise || '').toUpperCase();
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var ss = getTargetSpreadsheet_();
     var sheet = getOrCreateTab_(ss, ex);
     var now = new Date();
     var headers = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0];
@@ -156,11 +179,11 @@ function colIndex_(headers, candidates) {
 function doGet(e) {
   try {
     var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'ping';
+    var ss = getTargetSpreadsheet_();
     if (action === 'ping') {
-      return jsonOrJsonpResponse_({ ok: true, status: 'ready' }, e);
+      return jsonOrJsonpResponse_({ ok: true, status: 'ready', sheetUrl: ss.getUrl() }, e);
     }
 
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
     var result = { A: [], B: [], C: [], D: [] };
 
     Object.keys(SHEET_TABS).forEach(function (key) {
@@ -208,7 +231,7 @@ function doGet(e) {
       }
     });
 
-    return jsonOrJsonpResponse_({ ok: true, data: result }, e);
+    return jsonOrJsonpResponse_({ ok: true, data: result, sheetUrl: ss.getUrl() }, e);
   } catch (err) {
     return jsonOrJsonpResponse_({ ok: false, error: String(err) }, e);
   }
