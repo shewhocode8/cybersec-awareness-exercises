@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Workshop Exercises · Generika IT &amp; Operations</title>
+  <style>
+    :root {
+      --navy: #0F2744;
+      --teal: #0E7490;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --ok-bg: #ECFDF5;
+      --ok-bd: #A7F3D0;
+      --ok-tx: #065F46;
+      --bad-bg: #FEF2F2;
+      --bad-bd: #FECACA;
+      --bad-tx: #991B1B;
+      --warn-bg: #FFFBEB;
+      --warn-bd: #FDE68A;
+      --warn-tx: #92400E;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; color: var(--navy); font-size: 16px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    main { max-width: 1024px; margin: 24px auto; padding: 0 16px 48px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: left;
+      cursor: pointer;
+      background: #F1F5F9;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .tab-btn small { display: block; font-weight: 500; font-size: 11px; opacity: 0.8; margin-top: 2px; }
+    .tab-btn.active { background: var(--navy); color: #FFFFFF; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 { margin: 0 0 6px; font-size: 19px; color: var(--navy); }
+    h3 { margin: 0 0 8px; font-size: 15px; color: var(--navy); }
+    p.muted { margin: 0; font-size: 13px; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--muted); min-width: 170px; flex: 1; }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #FFFFFF;
+    }
+    .artifact-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+    .choice-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FFFFFF;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .choice-btn.selected { border-color: var(--teal); background: #ECFEFF; font-weight: 600; color: var(--navy); }
+    .choice-btn.ok { border-color: var(--ok-bd); background: var(--ok-bg); color: var(--ok-tx); font-weight: 600; }
+    .choice-btn.bad { border-color: var(--bad-bd); background: var(--bad-bg); color: var(--bad-tx); }
+    .choice-btn.warn { border-color: var(--warn-bd); background: var(--warn-bg); color: var(--warn-tx); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+    .feedback.ok { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); }
+    .feedback.bad { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-tx); }
+    .feedback.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-tx); }
+    .score-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .bar-wrap { height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: var(--teal); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="brand">Cybersecurity Awareness &amp; Secure IT Practices</div>
+        <div class="sub" id="orgSub"></div>
+      </div>
+      <div class="sub" id="sheetIndicator"></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('A')">Exercise A · Phishing ID<small>9:10 – 9:35 (Group)</small></button>
+      <button class="tab-btn" onclick="switchTab('B')">Exercise B · Is This Allowed?<small>11:30 – 11:50 (Group)</small></button>
+      <button class="tab-btn" onclick="switchTab('C')">Exercise C · Tabletop<small>1:20 – 2:15 (Group)</small></button>
+      <button class="tab-btn" onclick="switchTab('D')">Exercise D · Assessment<small>2:30 – 2:50 (Individual)</small></button>
+    </div>
+
+    <div class="card" id="profileCard">
+      <div class="row">
+        <div>
+          <h3 style="margin:0">Participant Information (Required)</h3>
+          <p class="muted">Enter your details once; they carry across Exercises A–D and are saved with your checked answers.</p>
+        </div>
+        <span id="profileBadge" class="sub" style="font-weight:600"></span>
+      </div>
+      <div class="profile-grid">
+        <div class="field"><label>First Name *</label><input type="text" id="pfFirst" placeholder="e.g., Juan" oninput="setProfile('firstName', this.value)" /></div>
+        <div class="field"><label>Last Name *</label><input type="text" id="pfLast" placeholder="e.g., Dela Cruz" oninput="setProfile('lastName', this.value)" /></div>
+        <div class="field"><label>Position *</label><input type="text" id="pfPos" placeholder="e.g., Systems Admin" oninput="setProfile('position', this.value)" /></div>
+        <div class="field"><label>Department *</label><input type="text" id="pfDept" placeholder="e.g., IT Infrastructure" oninput="setProfile('department', this.value)" /></div>
+        <div class="field"><label>Email Address *</label><input type="email" id="pfEmail" placeholder="e.g., juan@company.com" oninput="setProfile('email', this.value)" /></div>
+      </div>
+      <div id="profileWarn" class="feedback warn" style="display:none"></div>
+    </div>
+
+    <div id="appRoot"></div>
+  </main>
+
+  <script>
+    var DATA = {"orgName":"Generika IT & Operations","appsScriptUrl":"https://script.google.com/macros/s/AKfycby31FMmC8HJM9PIeCA-XoFlVdG_1hzAmO8Q9nKcq-ssIflOoneV0gMBt3MLoldJ-bbN/exec","phishing":[{"id":"phish-1","channel":"Email","title":"Supplier Bank Account Update","senderOrUrl":"billing@medisupply-ph.com (compromised genuine partner mailbox)","subjectOrHeader":"URGENT: Updated Settlement Bank Details – Invoice #MS-40819","bodyLines":["Hi Finance & Procurement Team,","Please remit today’s settlement for Invoice #MS-40819 to our new corporate treasury account effective immediately due to an ongoing bank audit.","Account Name: MediSupply Holdings Corp. · Bank: Metro Commercial Bank · Acct: 0048-9182-7731","Kindly confirm receipt before 2:00 PM so branch deliveries are not held."],"ctaLabel":"No link or attachment — reply with payment proof","isPhishing":true,"redFlags":[{"id":"f1","label":"Urgent bank detail change via email without out-of-band callback","isCorrectFlag":true},{"id":"f2","label":"Delivery-hold pressure tactic before 2:00 PM","isCorrectFlag":true},{"id":"f3","label":"Sender domain looks legitimate (compromised supplier mailbox BEC)","isCorrectFlag":true},{"id":"f4","label":"Malicious ZIP attachment","isCorrectFlag":false}],"explanation":"Classic Business Email Compromise (BEC). There are zero links or malware attachments, and the email can come from a genuinely hijacked vendor mailbox. Only a callback to the verified bank/finance number already on file stops this."},{"id":"phish-2","channel":"OAuth Prompt","title":"Microsoft 365 Productivity Connector Consent","senderOrUrl":"https://login.microsoftonline.com/common/oauth2/v2.0/authorize","subjectOrHeader":"App requested permissions: \"DocuSign-Sync Viewer\" (Unverified Publisher)","bodyLines":["App Publisher: Not verified (registered 3 days ago)","Requested Permissions:","• Read and write all user mailboxes (Mail.ReadWrite)","• Read all files you have access to in SharePoint & OneDrive (Files.Read.All)","• Maintain access to data you have given it access to (offline_access)"],"ctaLabel":"Accept","isPhishing":true,"redFlags":[{"id":"f1","label":"Real Microsoft login domain hosting a rogue third-party app","isCorrectFlag":true},{"id":"f2","label":"Unverified publisher requesting Mail.ReadWrite & offline_access","isCorrectFlag":true},{"id":"f3","label":"Password reset alone will NOT revoke the OAuth token","isCorrectFlag":true},{"id":"f4","label":"Misspelled microsoftonline.com URL","isCorrectFlag":false}],"explanation":"OAuth Consent Phishing uses the genuine Microsoft login screen! Because no password is stolen, resetting the user’s password does not remove the app. Require admin-only OAuth consent in tenant settings."},{"id":"phish-3","channel":"Browser CAPTCHA","title":"Human Verification Before Viewing Shared Policy PDF","senderOrUrl":"https://share-docs-verify[.]cloud/check?doc=hr-memo","subjectOrHeader":"Verify you are human to access HR & Payroll Notice","bodyLines":["Step 1: Press Windows Key + R on your keyboard to open Run.","Step 2: Press Ctrl + V to paste the verification token already copied to your clipboard.","Step 3: Press Enter to complete verification.","Clipboard preview: mshta https://cdn-verify[.]cloud/init.hta # HumanCheck-9921"],"ctaLabel":"I Completed Verification","isPhishing":true,"redFlags":[{"id":"f1","label":"ClickFix lure instructing user to run Win+R + Ctrl+V","isCorrectFlag":true},{"id":"f2","label":"Executes remote mshta/PowerShell script directly as user","isCorrectFlag":true},{"id":"f3","label":"Unapproved external domain mimicking file share","isCorrectFlag":true},{"id":"f4","label":"Standard reCAPTCHA image grid","isCorrectFlag":false}],"explanation":"ClickFix / Fake CAPTCHA attack. No legitimate website ever asks a user to press Win+R and paste a command. It bypasses email/browser download blocks because the user executes the payload themselves."},{"id":"phish-4","channel":"QR Notice","title":"Mandatory MFA Re-Enrollment Notice","senderOrUrl":"Attachment: MFA_ReEnroll_QR.png (from it-support@portal-auth-help[.]com)","subjectOrHeader":"Action Required: Scan QR Code with Personal Phone Within 24 Hours","bodyLines":["Dear Staff,","Due to server upgrades tonight, all employees must re-register their MFA token by scanning the attached QR code using their mobile phone camera.","Failure to complete this before 5:00 PM will lock your POS and email access."],"ctaLabel":"Scan QR Code Now","isPhishing":true,"redFlags":[{"id":"f1","label":"Lookalike external sender domain (portal-auth-help[.]com)","isCorrectFlag":true},{"id":"f2","label":"QR code moves session onto unmanaged personal phone outside corporate EDR/proxy","isCorrectFlag":true},{"id":"f3","label":"Artificial 24-hour account lockout threat","isCorrectFlag":true},{"id":"f4","label":"Valid internal IT ticketing reference","isCorrectFlag":false}],"explanation":"Quishing (QR Code Phishing) hides the malicious URL inside an image so email gateways miss it, and lures the user onto a personal phone without corporate web filtering."},{"id":"phish-5","channel":"Email","title":"Scheduled Firewall Maintenance Window Notice","senderOrUrl":"noc-announcements@generika-internal.example (verified SPF/DKIM/DMARC)","subjectOrHeader":"Notice: Branch VPN Maintenance — Sunday 01:00–03:00 AM (Ticket #CHG-2026-412)","bodyLines":["Team,","Routine firmware patching for secondary branch firewalls is scheduled for Sunday 01:00–03:00 AM.","No action, login, or credential entry is required from staff. Monitor status updates on the internal IT Service Desk portal under Ticket #CHG-2026-412."],"ctaLabel":"No link — verify via internal Service Desk ticket #CHG-2026-412","isPhishing":false,"redFlags":[{"id":"f1","label":"Requests urgent password or MFA re-entry","isCorrectFlag":false},{"id":"f2","label":"Verified internal domain with existing change ticket and zero credential prompts","isCorrectFlag":true},{"id":"f3","label":"Hidden Win+R command","isCorrectFlag":false},{"id":"f4","label":"External lookalike domain","isCorrectFlag":false}],"explanation":"Legitimate operational notice. It uses a verified internal sender, asks for zero credentials or clicks, references a verifiable Service Desk ticket, and gives advance notice without panic pressure."}],"allowed":[{"id":"sc-1","topic":"Data Handling","title":"Production Prescription Export for Bug Reproduction","situation":"A developer asks a DBA for a full dump of last month’s customer prescription and loyalty table to reproduce a discount bug on the staging server.","correctVerdict":"conditional","controlOptions":["Mask/anonymize PII & health fields first; only use real data with written DPO approval, minimum fields, expiry, and verified deletion.","Allow immediate raw export as long as the developer deletes it from their laptop next week.","Allow uploading the CSV to a public online JSON converter to inspect the bug faster."],"correctControlIndex":0,"rationale":"Default rule is masked or synthetic test data. Real production data keeps its Restricted RA 10173 classification and requires formal approval, minimization, time limits, and deletion."},{"id":"sc-2","topic":"AI Tools","title":"Pasting Error Logs Containing Customer Emails into Personal ChatGPT","situation":"An IT support analyst copies 200 lines of API error logs (containing customer names, mobile numbers, and Senior Citizen IDs) into a free personal AI chatbot to diagnose a timeout.","correctVerdict":"not_allowed","controlOptions":["Prohibited: Shadow AI & Restricted/Sensitive Personal Information leakage outside company governance.","Allowed if the analyst deletes the chat thread afterward.","Allowed because error logs are classified as Public."],"correctControlIndex":0,"rationale":"Free personal AI accounts are unapproved third-party processors and may retain or train on prompts. Customer names and Senior Citizen IDs are Personal/Sensitive Personal Information under RA 10173."},{"id":"sc-3","topic":"Access & SoD","title":"Developer Deploying Own Hotfix Directly to Production","situation":"A senior developer writes a payment-module hotfix at 4:30 PM and wants to bypass peer review and release approval to deploy it straight to production.","correctVerdict":"not_allowed","controlOptions":["Prohibited without Segregation of Duties / emergency peer review + logged release approval.","Allowed whenever the developer is a team lead.","Allowed if no QA staff are online."],"correctControlIndex":0,"rationale":"Segregation of Duties prohibits one individual from both authoring and approving/deploying production code. Even emergency hotfixes require an emergency peer sign-off and independent audit trail."},{"id":"sc-4","topic":"Operations","title":"Deferring a Critical Firewall Patch for 45 Days","situation":"An infrastructure lead wants to postpone a CISA KEV-listed critical patch on an internet-facing VPN firewall for 45 days until the next quarterly maintenance window.","correctVerdict":"not_allowed","controlOptions":["Prohibited: internet-facing Critical/KEV vulnerabilities require remediation within 7 days (or formal time-boxed executive exception with compensating controls).","Allowed because firewalls are network devices and not servers.","Allowed automatically without documentation."],"correctControlIndex":0,"rationale":"Edge VPNs and firewalls are primary entry points for ransomware. Actively exploited flaws require emergency 7-day patching; any delay needs a documented owner, expiry date, and compensating controls."},{"id":"sc-5","topic":"Development","title":"Installing an AI-Suggested npm Package Without Lockfile Review","situation":"A developer sees an AI coding assistant suggest a helper package (`rx-parse-fast-utils`) and installs it into the production API without checking npm registry history or running SCA.","correctVerdict":"not_allowed","controlOptions":["Prohibited: risk of slopsquatting/malicious packages; check registry legitimacy, run SCA, pin versions, and update SBOM.","Allowed because AI assistants only recommend verified packages.","Allowed if the package installs without compiler errors."],"correctControlIndex":0,"rationale":"AI models frequently hallucinate plausible package names that attackers register with malicious post-install scripts. Every new dependency must be verified, scanned via SCA, pinned, and tracked in the SBOM."},{"id":"sc-6","topic":"Operations","title":"Granting Temporary Vendor Maintenance Access to POS Server","situation":"A third-party POS vendor requests access for 3 hours on Tuesday morning to apply a certified database patch.","correctVerdict":"conditional","controlOptions":["Allowed with conditions: dedicated time-limited vendor account, MFA, session logging, change ticket, and immediate disablement after the 3-hour window.","Allowed using the permanent shared administrator account with password sent over SMS.","Allowed with permanent always-on VPN access so future patches are faster."],"correctControlIndex":0,"rationale":"Vendor support is normal operations when controlled properly: unique time-boxed credentials, phishing-resistant MFA or escorted jump host, full session logging, and automatic expiry."}],"tabletop":[{"stageNumber":1,"timeCue":"08:42 AM · Day 1","title":"Stage 1: Strange Help Desk Call & Endpoint Alert","inject":"An IT support analyst receives an urgent EDR alert on a Finance workstation (`FIN-WS-14`) showing `mshta.exe` spawning PowerShell after the user clicked a \"Verify Human\" document link. Five minutes later, someone calling from an unknown mobile number claims to be the Finance Manager asking for an immediate MFA reset.","telemetryClues":["EDR Alert: Suspicious PowerShell execution on FIN-WS-14 (Medium/High indicator)","Caller refuses ticket creation, citing an urgent supplier bank transfer"],"choices":[{"id":"s1-a","label":"Isolate FIN-WS-14 from the network (keep powered on), reject the unverified phone MFA reset, and escalate to Security Lead immediately.","points":25,"feedback":"Optimal first move: stops potential payload spread while preserving RAM evidence, blocks potential social-engineering MFA reset, and escalates promptly.","category":"right"},{"id":"s1-b","label":"Ask the user to reboot FIN-WS-14 and reset the Finance Manager’s MFA over the phone to unblock their supplier payment.","points":-20,"feedback":"Harmful: rebooting destroys volatile RAM evidence and resetting MFA without HR-number callback can hand the attacker full account access.","category":"harmful"},{"id":"s1-c","label":"Log a Low-severity ticket for next-day review and tell the user to run a quick antivirus scan.","points":-5,"feedback":"Missed escalation: active script execution + concurrent MFA reset attempt is at least High severity requiring response within 1 hour.","category":"missed_escalation"}]},{"stageNumber":2,"timeCue":"09:15 AM · Day 1","title":"Stage 2: Stolen Session Cookie & Service Account Pivot","inject":"Logs reveal the attacker captured an active Microsoft 365 session cookie and used a shared legacy IT service account (`svc_backup_ops`)—which had no MFA and an unchanged 2022 password—to authenticate to an internal file server hosting branch reports and HR spreadsheets.","telemetryClues":["Unusual sign-in from foreign IP using valid session token","svc_backup_ops accessed \\\\FILESRV-02\\Exports\\"],"choices":[{"id":"s2-a","label":"Revoke active user sessions, disable/rotate svc_backup_ops, isolate FILESRV-02 (keep powered on), and check what folders were touched without logging in via Domain Admin.","points":25,"feedback":"Excellent containment: revoking sessions neutralizes cookie theft, isolating FILESRV-02 stops lateral spread, and avoiding Domain Admin prevents credential dumping.","category":"right"},{"id":"s2-b","label":"RDP straight into FILESRV-02 as Domain Admin to inspect Task Manager and delete suspicious scripts.","points":-25,"feedback":"Severe mistake: logging into a compromised server with Domain Admin exposes DA hashes/tickets in LSASS memory, and deleting scripts destroys forensic evidence.","category":"harmful"},{"id":"s2-c","label":"Change the user’s password only and leave svc_backup_ops active so nightly backups do not fail.","points":-10,"feedback":"Incomplete: password change alone may leave active OAuth/session tokens valid, and leaving a compromised service account live lets the attacker persist.","category":"missed_escalation"}]},{"stageNumber":3,"timeCue":"10:05 AM · Day 1","title":"Stage 3: Potential Prescription & Customer Data Exposure","inject":"Forensic triage shows an unencrypted staging export (`rx_loyalty_oct.csv`, ~18,400 customer names, prescription histories, and Senior Citizen ID numbers) sitting in a shared folder on `FILESRV-02`, and outbound transfer logs show 420 MB uploaded to an external cloud storage IP before isolation.","telemetryClues":["File accessed: rx_loyalty_oct.csv (unencrypted Sensitive Personal Information)","Firewall egress log: 420 MB outbound HTTPS to unapproved IP"],"choices":[{"id":"s3-a","label":"Escalate to Critical severity and brief the DPO, IT Head, Management, and Legal immediately with exact facts: data types, ~18,400 records, unencrypted status, and containment timeline.","points":30,"feedback":"Textbook RA 10173 response: unencrypted Sensitive Personal Information was exfiltrated. The 72-hour NPC notification clock starts on knowledge—giving the DPO exact facts enables timely Circular 16-03 / Advisory 2026-02 filing.","category":"right"},{"id":"s3-b","label":"Wait 4 days until full external forensics finishes before telling the DPO so management is not alarmed prematurely.","points":-25,"feedback":"Critical compliance failure: delaying DPO notification blows past the mandatory 72-hour NPC reporting window under RA 10173.","category":"harmful"},{"id":"s3-c","label":"Email affected customers directly from the IT Help Desk mailbox telling them to watch their accounts.","points":-15,"feedback":"Role violation: IT must never unilaterally contact customers or media. DPO, Legal, and Communications coordinate official notices.","category":"harmful"}]},{"stageNumber":4,"timeCue":"01:30 PM · Day 1","title":"Stage 4: Recovery & Post-Incident Hardening","inject":"Containment is verified and immutable off-site backups from 02:00 AM are confirmed clean. Management asks when `FILESRV-02` can return online and how to prevent recurrence across branches.","telemetryClues":["Clean immutable snapshot verified with separate backup credentials","DPO preparing NPC initial notification within 72h & full report within 5 days"],"choices":[{"id":"s4-a","label":"Capture disk/memory evidence first, rebuild FILESRV-02 clean from CIS baseline, restore from immutable backup, purge raw prod CSVs from shares, and schedule a 2-week lessons-learned review.","points":20,"feedback":"Complete NIST SP 800-61 Eradicate, Recover & Learn cycle: preserves chain of custody, rebuilds clean rather than patching over compromise, and removes root causes.","category":"right"},{"id":"s4-b","label":"Delete the ransomware/script folder on FILESRV-02 and bring the same OS image straight back online to save 2 hours.","points":-15,"feedback":"Risky shortcut: attackers frequently leave secondary persistence (scheduled tasks, web shells, rogue accounts); only clean rebuilds eliminate root access.","category":"harmful"},{"id":"s4-c","label":"Restore the server without preserving any logs or timelines once uptime is restored.","points":-5,"feedback":"Missed obligation: NPC requires breach records, timelines, and root-cause corrective actions within 5 days.","category":"missed_escalation"}]}],"debriefQuestions":["At what exact stage did your group decide this became a reportable personal data breach, and what evidence triggered that call?","Looking back at all four stages, which single decision would your group change—and why?","What is missing in our actual incident plan, tooling, or emergency contact list to handle this scenario tomorrow morning?"],"assessment":[{"id":"q1","moduleTag":"Module 1 · Fundamentals","question":"Why did the 2024 Change Healthcare ransomware breach escalate into a multi-week national outage?","options":["A zero-day flaw in an offline backup drive","Stolen credentials used on a remote access portal without MFA, combined with broad internal reach","An employee posted source code to a public repository","A scheduled Windows update restarted POS servers"],"correctIndex":1,"explanation":"Stolen credentials on a Citrix remote-access portal lacking MFA allowed initial entry and lateral spread across core systems."},{"id":"q2","moduleTag":"Module 2 · Phishing & Social Engineering","question":"An employee clicks \"Accept\" on a genuine Microsoft 365 consent prompt for an unverified third-party mail app. What happens if IT only resets the employee’s password?","options":["The malicious app is automatically uninstalled","The app keeps persistent OAuth token access to mail and files until the app consent/token is revoked","MFA blocks the app on its next API call","Only email drafts are readable, not files"],"correctIndex":1,"explanation":"OAuth consent grants an independent API token; password resets do not revoke granted third-party app permissions."},{"id":"q3","moduleTag":"Module 2 · Phishing & Social Engineering","question":"A caller claiming to be a Vice President demands an urgent Help Desk MFA reset because they are locked out before a board meeting. What is the correct verification control?","options":["Verify by recognizing their voice and email address","Ask them to read back the last 4 digits of their employee ID","Call them back on their verified number in the HR directory or require manager ticket approval","Issue a temporary password over SMS"],"correctIndex":2,"explanation":"Voice and video can be deepfaked. Help Desk must verify through an independent pre-registered channel (HR callback or ticket sign-off)."},{"id":"q4","moduleTag":"Module 3 · Data Privacy (RA 10173)","question":"Under RA 10173, how are customer prescription records and Senior Citizen / PWD ID numbers classified?","options":["Internal Operational Data","Regular Personal Information","Sensitive Personal Information requiring heightened safeguards and strict legal basis","Public directory metadata"],"correctIndex":2,"explanation":"Health information (prescriptions, medicine history) and government-issued ID numbers are Sensitive Personal Information under Section 3(l) of RA 10173."},{"id":"q5","moduleTag":"Module 3 · Dev & Test Hygiene","question":"A developer copies a production customer table onto a staging server to debug a UI issue. What classification applies to that staging copy?","options":["Internal, because staging has no external customers","Restricted — copied production data keeps its original classification and legal breach obligations","Public, if filenames are renamed","Confidential only until the sprint ends"],"correctIndex":1,"explanation":"Production data retains its classification and RA 10173 obligations wherever it is copied. Masked or synthetic data should be used by default."},{"id":"q6","moduleTag":"Module 4 · AI Security","question":"What security risk occurs when an AI coding assistant recommends a non-existent npm or PyPI package name?","options":["Slopsquatting — attackers monitor and register hallucinated package names with malicious code","Automated SSL certificate expiration","Loss of database indexes","DNS cache poisoning inside the browser"],"correctIndex":0,"explanation":"Attackers register frequently hallucinated library names so developers running unverified AI install commands pull malicious code."},{"id":"q7","moduleTag":"Module 5 · Identity & Access","question":"Which MFA method defeats real-time Adversary-in-the-Middle (AiTM) session cookie hijacking?","options":["SMS one-time passcodes","Email verification links","App push notifications with 2-digit number matching","FIDO2 security keys or passkeys bound to the authentic site origin"],"correctIndex":3,"explanation":"FIDO2 / WebAuthn passkeys cryptographically verify the real domain origin, failing automatically on reverse-proxy phishing domains."},{"id":"q8","moduleTag":"Module 6 · Secure IT Operations","question":"In the 3-2-1-1-0 backup standard for ransomware resilience, what do the final \"1\" and \"0\" represent?","options":["1 cloud vendor and 0 encryption keys","1 offline or immutable copy isolated from production credentials, and 0 errors on tested restores","1 weekly incremental backup and 0 user permissions","1 local USB drive and 0 downtime"],"correctIndex":1,"explanation":"At least 1 copy must be offline or immutable (with separate non-AD credentials), and restore drills must complete with 0 errors."},{"id":"q9","moduleTag":"Module 7 · Application Security","question":"Which pair of testing practices checks proprietary source code at commit time vs. third-party open-source packages for known CVEs?","options":["DAST and penetration testing","SAST (source code) and SCA (third-party dependencies)","WAF and firewall hardening","Load testing and unit mocking"],"correctIndex":1,"explanation":"SAST analyzes your own source code statically; SCA inspects third-party libraries and generates an SBOM to track vulnerable or malicious dependencies."},{"id":"q10","moduleTag":"Module 8 · Incident & Breach Response","question":"When IT discovers unencrypted customer health data may have been exfiltrated, what is IT’s primary obligation regarding the 72-hour NPC notification rule?","options":["File the NPC report directly before informing the DPO","Power off all servers immediately and wait until forensics finishes next week","Alert the DPO immediately and supply verified facts (data scope, record count, encryption status, containment timeline) so the DPO can assess and notify within 72 hours","Delete the exfiltrated staging file and close the ticket"],"correctIndex":2,"explanation":"The 72-hour clock starts on knowledge. The DPO decides and files notifications (with full report within 5 days), relying on IT for rapid factual scope and containment."}]};
+    var urlParams = new URLSearchParams(window.location.search);
+    var SHEET_URL = (urlParams.get('sheet') || DATA.appsScriptUrl || '').trim();
+
+    document.getElementById('orgSub').textContent = DATA.orgName + ' · Hands-On Exercises Portal';
+    document.getElementById('sheetIndicator').textContent = SHEET_URL
+      ? 'Google Sheets Sync: Connected'
+      : 'Local Grading Mode (add ?sheet=URL to record)';
+
+    var savedProfile = {};
+    try { savedProfile = JSON.parse(localStorage.getItem('cyber_gh_profile') || '{}'); } catch (e) {}
+
+    var state = {
+      tab: 'A',
+      profile: {
+        firstName: savedProfile.firstName || '',
+        lastName: savedProfile.lastName || '',
+        position: savedProfile.position || '',
+        department: savedProfile.department || '',
+        email: savedProfile.email || ''
+      },
+      groupA: 'Group 1', callsA: {}, flagsA: {}, subA: false, msgA: '', warnA: '',
+      groupB: 'Group 1', verdictsB: {}, controlsB: {}, subB: false, msgB: '', warnB: '',
+      groupC: 'Team A', stageC: 1, picksC: {}, gapC: '', subC: false, msgC: '', warnC: '',
+      roleD: 'System / Network Admin', picksD: {}, subD: false, msgD: '', warnD: ''
+    };
+
+    document.getElementById('pfFirst').value = state.profile.firstName;
+    document.getElementById('pfLast').value = state.profile.lastName;
+    document.getElementById('pfPos').value = state.profile.position;
+    document.getElementById('pfDept').value = state.profile.department;
+    document.getElementById('pfEmail').value = state.profile.email;
+
+    function validateProfile() {
+      var p = state.profile;
+      var missing = [];
+      if (!p.firstName.trim()) missing.push('First Name');
+      if (!p.lastName.trim()) missing.push('Last Name');
+      if (!p.position.trim()) missing.push('Position');
+      if (!p.department.trim()) missing.push('Department');
+      var email = p.email.trim();
+      if (!email) missing.push('Email Address');
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return 'Please enter a valid Email Address (e.g., name@company.com) before submitting.';
+      }
+      if (missing.length > 0) {
+        return 'Please complete all required fields before checking & submitting: ' + missing.join(', ') + '.';
+      }
+      return '';
+    }
+
+    function updateProfileBadge() {
+      var err = validateProfile();
+      var badge = document.getElementById('profileBadge');
+      var warn = document.getElementById('profileWarn');
+      if (!err) {
+        badge.textContent = 'Details ready';
+        badge.style.color = '#065F46';
+        warn.style.display = 'none';
+      } else {
+        badge.textContent = 'All 5 fields required';
+        badge.style.color = '#475569';
+      }
+    }
+
+    function showProfileWarn(msg) {
+      var warn = document.getElementById('profileWarn');
+      if (msg) {
+        warn.textContent = msg;
+        warn.style.display = 'block';
+      } else {
+        warn.style.display = 'none';
+      }
+    }
+
+    function setProfile(key, val) {
+      state.profile[key] = val;
+      try { localStorage.setItem('cyber_gh_profile', JSON.stringify(state.profile)); } catch (e) {}
+      state.warnA = ''; state.warnB = ''; state.warnC = ''; state.warnD = '';
+      updateProfileBadge();
+    }
+    updateProfileBadge();
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function switchTab(t) {
+      state.tab = t;
+      showProfileWarn('');
+      var btns = document.querySelectorAll('.tab-btn');
+      var order = ['A','B','C','D'];
+      btns.forEach(function (b, i) { b.classList.toggle('active', order[i] === t); });
+      render();
+    }
+
+    function postSheet(payload, cb) {
+      if (!SHEET_URL) {
+        cb('Checked locally (no Google Sheet URL configured).');
+        return;
+      }
+      fetch(SHEET_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (r.ok) cb('Answers checked and saved to Google Sheet.');
+        else cb('Checked locally; Google Sheet returned HTTP ' + r.status);
+      }).catch(function () {
+        fetch(SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function () {
+          cb('Answers checked and submitted to Google Sheet.');
+        }).catch(function () {
+          cb('Checked locally; could not reach Google Sheet endpoint.');
+        });
+      });
+    }
+
+    function renderA() {
+      var html = '<div class="card"><div class="row"><div><h2>Exercise A: Phishing &amp; Social Engineering Inspector</h2><p class="muted">Classify each item and tag all valid indicators. Answers are checked and saved to Google Sheets.</p></div>' +
+        '<div class="field" style="max-width:220px"><label>Group Name</label><input type="text" value="' + esc(state.groupA) + '" oninput="state.groupA=this.value" ' + (state.subA ? 'disabled' : '') + '></div></div></div>';
+
+      var earned = 0, max = 0, correctCalls = 0, details = [];
+      DATA.phishing.forEach(function (art, idx) {
+        max += 2;
+        var expected = art.isPhishing ? 'phishing' : 'legitimate';
+        var pickedCall = state.callsA[art.id];
+        var pickedFlags = state.flagsA[art.id] || [];
+        var callOk = pickedCall === expected;
+        if (callOk) { earned += 2; correctCalls += 1; }
+        var itemFlagEarned = 0, itemFlagMax = 0;
+        art.redFlags.forEach(function (f) {
+          if (f.isCorrectFlag) {
+            max += 1; itemFlagMax += 1;
+            if (pickedFlags.indexOf(f.id) >= 0) { earned += 1; itemFlagEarned += 1; }
+          }
+        });
+        if (state.subA) {
+          details.push((idx + 1) + ':' + (callOk ? 'OK' : 'MISS') + '(flags ' + itemFlagEarned + '/' + itemFlagMax + ')');
+        }
+
+        html += '<div class="card"><div class="row"><h3>Item 0' + (idx + 1) + ' · ' + esc(art.channel) + ' — ' + esc(art.title) + '</h3>' +
+          (state.subA ? '<strong style="font-size:13px;color:' + (callOk ? 'var(--ok-tx)' : 'var(--bad-tx)') + '">' + (callOk ? 'Correct Call (+2)' : 'Incorrect Call (0/2)') + ' · Answer: ' + (art.isPhishing ? 'Phishing' : 'Legitimate') + '</strong>' : '') +
+          '</div>';
+        html += '<div class="artifact-box"><div class="mono"><strong>From/URL:</strong> ' + esc(art.senderOrUrl) + '</div><div style="font-weight:700;margin:6px 0">' + esc(art.subjectOrHeader) + '</div>' +
+          art.bodyLines.map(function (l) { return '<div style="margin-bottom:4px">' + esc(l) + '</div>'; }).join('') +
+          '<div class="mono" style="margin-top:8px">Action: ' + esc(art.ctaLabel) + '</div></div>';
+
+        html += '<div class="grid-2">';
+        ['legitimate', 'phishing'].forEach(function (opt) {
+          var cls = 'choice-btn';
+          if (state.subA) {
+            if (opt === expected) cls += ' ok';
+            else if (pickedCall === opt) cls += ' bad';
+          } else if (pickedCall === opt) cls += ' selected';
+          html += '<button class="' + cls + '" ' + (state.subA ? 'disabled' : '') + ' onclick="state.callsA[\'' + art.id + '\']=\'' + opt + '\';render()">' + (opt === 'legitimate' ? 'Legitimate' : 'Phishing / Attack') + '</button>';
+        });
+        html += '</div><div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--navy)">Indicators Identified:</div>';
+        art.redFlags.forEach(function (f) {
+          var checked = pickedFlags.indexOf(f.id) >= 0;
+          var cls = 'choice-btn';
+          var tag = '';
+          if (state.subA) {
+            if (f.isCorrectFlag && checked) { cls += ' ok'; tag = ' [Correct]'; }
+            else if (f.isCorrectFlag && !checked) { cls += ' warn'; tag = ' [Missed]'; }
+            else if (!f.isCorrectFlag && checked) { cls += ' bad'; tag = ' [False Flag]'; }
+          } else if (checked) cls += ' selected';
+          html += '<button class="' + cls + '" ' + (state.subA ? 'disabled' : '') + ' onclick="toggleFlagA(\'' + art.id + '\',\'' + f.id + '\')">' + (checked ? '[x] ' : '[ ] ') + esc(f.label) + tag + '</button>';
+        });
+
+        if (state.subA) {
+          html += '<div class="feedback"><strong>Debrief:</strong> ' + esc(art.explanation) + '</div>';
+        }
+        html += '</div>';
+      });
+
+      if (state.subA) {
+        var pct = Math.round((earned / max) * 100);
+        html = '<div class="score-banner"><div><strong>' + esc(state.groupA) + ' · ' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' · Checked Score: ' + earned + ' / ' + max + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgA) + '</div></div>' +
+          '<button class="btn-secondary" onclick="resetA()">Retake</button></div>' + html;
+      } else {
+        var ready = Object.keys(state.callsA).length === DATA.phishing.length;
+        html += '<div class="card">' +
+          (state.warnA ? '<div class="feedback warn" style="margin-top:0;margin-bottom:10px">' + esc(state.warnA) + '</div>' : '') +
+          '<div class="row"><span class="muted">Classified ' + Object.keys(state.callsA).length + ' of ' + DATA.phishing.length + ' items</span>' +
+          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitA()">Check &amp; Submit Answers</button></div></div>';
+      }
+      return html;
+    }
+
+    function toggleFlagA(artId, flagId) {
+      var list = state.flagsA[artId] || [];
+      var idx = list.indexOf(flagId);
+      if (idx >= 0) list.splice(idx, 1); else list.push(flagId);
+      state.flagsA[artId] = list;
+      render();
+    }
+    function resetA() { state.callsA = {}; state.flagsA = {}; state.subA = false; state.msgA = ''; state.warnA = ''; render(); }
+    function submitA() {
+      var err = validateProfile();
+      if (err) { state.warnA = err; showProfileWarn(err); render(); return; }
+      state.warnA = ''; showProfileWarn('');
+      state.subA = true;
+      var earned = 0, max = 0, correctCalls = 0, details = [];
+      DATA.phishing.forEach(function (art, idx) {
+        max += 2;
+        var expected = art.isPhishing ? 'phishing' : 'legitimate';
+        var callOk = state.callsA[art.id] === expected;
+        if (callOk) { earned += 2; correctCalls += 1; }
+        var fOk = 0, fMax = 0;
+        var picked = state.flagsA[art.id] || [];
+        art.redFlags.forEach(function (f) {
+          if (f.isCorrectFlag) { max += 1; fMax += 1; if (picked.indexOf(f.id) >= 0) { earned += 1; fOk += 1; } }
+        });
+        details.push((idx + 1) + ':' + (callOk ? 'OK' : 'MISS') + '(' + fOk + '/' + fMax + ')');
+      });
+      var pct = Math.round((earned / max) * 100);
+      state.msgA = 'Checking & sending to Google Sheet...';
+      render();
+      postSheet({
+        exercise: 'A',
+        respondentName: state.groupA || 'Group',
+        firstName: state.profile.firstName.trim(),
+        lastName: state.profile.lastName.trim(),
+        position: state.profile.position.trim(),
+        department: state.profile.department.trim(),
+        email: state.profile.email.trim(),
+        score: earned,
+        maxScore: max,
+        percentage: pct,
+        summary: correctCalls + '/' + DATA.phishing.length + ' calls right',
+        details: details.join(' | '),
+        source: 'github-pages'
+      }, function (msg) { state.msgA = msg; render(); });
+    }
+
+    function renderB() {
+      var labels = { allowed: 'Allowed', not_allowed: 'Not Allowed', conditional: 'Allowed with Conditions' };
+      var html = '<div class="card"><div class="row"><div><h2>Exercise B: "Is This Allowed?" Scenarios</h2><p class="muted">Select the ruling and governing control for each workplace request.</p></div>' +
+        '<div class="field" style="max-width:220px"><label>Group Name</label><input type="text" value="' + esc(state.groupB) + '" oninput="state.groupB=this.value" ' + (state.subB ? 'disabled' : '') + '></div></div></div>';
+
+      var earned = 0, max = DATA.allowed.length * 2;
+      DATA.allowed.forEach(function (sc, idx) {
+        var pv = state.verdictsB[sc.id], pc = state.controlsB[sc.id];
+        var okV = pv === sc.correctVerdict, okC = pc === sc.correctControlIndex;
+        if (okV) earned += 1;
+        if (okC) earned += 1;
+
+        html += '<div class="card"><div class="row"><h3>Scenario 0' + (idx + 1) + ' · ' + esc(sc.topic) + ' — ' + esc(sc.title) + '</h3>' +
+          (state.subB ? '<strong style="font-size:13px;color:' + (okV && okC ? 'var(--ok-tx)' : 'var(--warn-tx)') + '">' + (okV ? 'Ruling OK' : 'Ruling Wrong') + ' · ' + (okC ? 'Control OK' : 'Control Wrong') + ' (Correct: ' + labels[sc.correctVerdict] + ')</strong>' : '') +
+          '</div><p style="font-size:13px;margin:8px 0 12px">' + esc(sc.situation) + '</p>';
+
+        html += '<div class="grid-2">';
+        ['allowed', 'not_allowed', 'conditional'].forEach(function (v) {
+          var cls = 'choice-btn';
+          if (state.subB) {
+            if (v === sc.correctVerdict) cls += ' ok';
+            else if (pv === v) cls += ' bad';
+          } else if (pv === v) cls += ' selected';
+          html += '<button class="' + cls + '" ' + (state.subB ? 'disabled' : '') + ' onclick="state.verdictsB[\'' + sc.id + '\']=\'' + v + '\';render()">' + labels[v] + '</button>';
+        });
+        html += '</div><div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--navy)">Governing Control:</div>';
+        sc.controlOptions.forEach(function (opt, oIdx) {
+          var cls = 'choice-btn';
+          if (state.subB) {
+            if (oIdx === sc.correctControlIndex) cls += ' ok';
+            else if (pc === oIdx) cls += ' bad';
+          } else if (pc === oIdx) cls += ' selected';
+          html += '<button class="' + cls + '" ' + (state.subB ? 'disabled' : '') + ' onclick="state.controlsB[\'' + sc.id + '\']=' + oIdx + ';render()">' + esc(opt) + '</button>';
+        });
+        if (state.subB) html += '<div class="feedback"><strong>Rationale:</strong> ' + esc(sc.rationale) + '</div>';
+        html += '</div>';
+      });
+
+      if (state.subB) {
+        var pct = Math.round((earned / max) * 100);
+        html = '<div class="score-banner"><div><strong>' + esc(state.groupB) + ' · ' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' · Checked Score: ' + earned + ' / ' + max + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgB) + '</div></div>' +
+          '<button class="btn-secondary" onclick="resetB()">Retake</button></div>' + html;
+      } else {
+        var ready = DATA.allowed.every(function (sc) { return state.verdictsB[sc.id] !== undefined && state.controlsB[sc.id] !== undefined; });
+        html += '<div class="card">' +
+          (state.warnB ? '<div class="feedback warn" style="margin-top:0;margin-bottom:10px">' + esc(state.warnB) + '</div>' : '') +
+          '<div class="row"><span class="muted">Completed ' + Object.keys(state.verdictsB).length + ' of ' + DATA.allowed.length + ' scenarios</span>' +
+          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitB()">Check &amp; Submit Answers</button></div></div>';
+      }
+      return html;
+    }
+
+    function resetB() { state.verdictsB = {}; state.controlsB = {}; state.subB = false; state.msgB = ''; state.warnB = ''; render(); }
+    function submitB() {
+      var err = validateProfile();
+      if (err) { state.warnB = err; showProfileWarn(err); render(); return; }
+      state.warnB = ''; showProfileWarn('');
+      state.subB = true;
+      var earned = 0, rOk = 0, cOk = 0, details = [];
+      DATA.allowed.forEach(function (sc, i) {
+        var okV = state.verdictsB[sc.id] === sc.correctVerdict;
+        var okC = state.controlsB[sc.id] === sc.correctControlIndex;
+        if (okV) { earned += 1; rOk += 1; }
+        if (okC) { earned += 1; cOk += 1; }
+        details.push('S' + (i + 1) + ':' + (okV ? 'R-OK' : 'R-X') + '/' + (okC ? 'C-OK' : 'C-X'));
+      });
+      var max = DATA.allowed.length * 2;
+      state.msgB = 'Checking & sending to Google Sheet...';
+      render();
+      postSheet({
+        exercise: 'B',
+        respondentName: state.groupB || 'Group',
+        firstName: state.profile.firstName.trim(),
+        lastName: state.profile.lastName.trim(),
+        position: state.profile.position.trim(),
+        department: state.profile.department.trim(),
+        email: state.profile.email.trim(),
+        score: earned,
+        maxScore: max,
+        percentage: Math.round((earned / max) * 100),
+        summary: rOk + '/' + DATA.allowed.length + ' rulings · ' + cOk + '/' + DATA.allowed.length + ' controls',
+        details: details.join(' | '),
+        source: 'github-pages'
+      }, function (msg) { state.msgB = msg; render(); });
+    }
+
+    function renderC() {
+      var score = 0;
+      DATA.tabletop.forEach(function (st) {
+        var cid = state.picksC[st.stageNumber];
+        var ch = st.choices.find(function (c) { return c.id === cid; });
+        if (ch) score += ch.points;
+      });
+
+      var html = '<div class="card"><div class="row"><div><h2>Exercise C: Interactive Cybersecurity Tabletop ("Operation Nightshift")</h2><p class="muted">Make containment, evidence, and DPO escalation decisions across 4 escalating stages.</p></div>' +
+        '<div class="field" style="max-width:220px"><label>Team Name</label><input type="text" value="' + esc(state.groupC) + '" oninput="state.groupC=this.value" ' + (state.subC ? 'disabled' : '') + '></div></div></div>';
+
+      html += '<div class="score-banner"><div><strong>' + esc(state.groupC) + ' · Live Tabletop Score: ' + score + ' / 100 pts</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgC || 'Stage ' + state.stageC + ' of 4 active') + '</div></div>' +
+        '<button class="btn-secondary" onclick="resetC()">Restart Tabletop</button></div>';
+
+      DATA.tabletop.filter(function (st) { return st.stageNumber <= state.stageC; }).forEach(function (st) {
+        var cid = state.picksC[st.stageNumber];
+        var picked = st.choices.find(function (c) { return c.id === cid; });
+        html += '<div class="card"><div class="row"><h3>' + esc(st.timeCue) + ' · ' + esc(st.title) + '</h3>' +
+          (picked ? '<strong style="font-size:13px;color:' + (picked.points > 0 ? 'var(--ok-tx)' : 'var(--bad-tx)') + '">' + (picked.points > 0 ? '+' + picked.points : picked.points) + ' pts</strong>' : '') +
+          '</div><p style="font-size:13px;margin:8px 0">' + esc(st.inject) + '</p>' +
+          '<div class="artifact-box">' + st.telemetryClues.map(function (cl) { return '<div class="mono">· ' + esc(cl) + '</div>'; }).join('') + '</div>';
+
+        st.choices.forEach(function (ch) {
+          var cls = 'choice-btn';
+          if (picked) {
+            if (ch.category === 'right') cls += ' ok';
+            else if (ch.id === cid) cls += ' bad';
+          }
+          html += '<button class="' + cls + '" ' + (picked ? 'disabled' : '') + ' onclick="pickC(' + st.stageNumber + ',\'' + ch.id + '\')">' + esc(ch.label) + '</button>';
+        });
+
+        if (picked) {
+          var fbCls = picked.category === 'right' ? 'feedback ok' : 'feedback warn';
+          html += '<div class="' + fbCls + '"><strong>' + (picked.category === 'right' ? 'Correct Action: ' : 'Coaching Note: ') + '</strong>' + esc(picked.feedback) +
+            (st.stageNumber < DATA.tabletop.length && state.stageC === st.stageNumber
+              ? '<div style="margin-top:10px"><button class="btn-primary" onclick="state.stageC=' + (st.stageNumber + 1) + ';render()">Advance to Stage ' + (st.stageNumber + 1) + '</button></div>'
+              : '') + '</div>';
+        }
+        html += '</div>';
+      });
+
+      var doneAll = DATA.tabletop.every(function (st) { return state.picksC[st.stageNumber] !== undefined; });
+      if (doneAll) {
+        html += '<div class="card"><h3>Tabletop Debrief &amp; Google Sheet Submission</h3><ol style="font-size:13px;padding-left:18px">' +
+          DATA.debriefQuestions.map(function (q) { return '<li style="margin-bottom:6px">' + esc(q) + '</li>'; }).join('') +
+          '</ol><div class="field" style="margin-top:10px"><label>Missing Plan / Tooling / Contact Gap (Question 3)</label><input type="text" value="' + esc(state.gapC) + '" oninput="state.gapC=this.value" placeholder="Enter your team debrief note..."></div>' +
+          (state.warnC ? '<div class="feedback warn" style="margin-top:10px">' + esc(state.warnC) + '</div>' : '') +
+          '<div style="margin-top:12px"><button class="btn-primary" ' + (state.subC ? 'disabled' : '') + ' onclick="submitC()">' + (state.subC ? 'Submitted to Google Sheet' : 'Submit Tabletop Scorecard') + '</button></div></div>';
+      }
+      return html;
+    }
+
+    function pickC(stageNum, choiceId) { state.picksC[stageNum] = choiceId; render(); }
+    function resetC() { state.stageC = 1; state.picksC = {}; state.gapC = ''; state.subC = false; state.msgC = ''; state.warnC = ''; render(); }
+    function submitC() {
+      var err = validateProfile();
+      if (err) { state.warnC = err; showProfileWarn(err); render(); return; }
+      state.warnC = ''; showProfileWarn('');
+      var score = 0, parts = [];
+      DATA.tabletop.forEach(function (st) {
+        var ch = st.choices.find(function (c) { return c.id === state.picksC[st.stageNumber]; });
+        if (ch) { score += ch.points; parts.push('S' + st.stageNumber + ':' + ch.category + '(' + ch.points + ')'); }
+      });
+      state.subC = true;
+      state.msgC = 'Sending tabletop scorecard to Google Sheet...';
+      render();
+      postSheet({
+        exercise: 'C',
+        respondentName: state.groupC || 'Team',
+        firstName: state.profile.firstName.trim(),
+        lastName: state.profile.lastName.trim(),
+        position: state.profile.position.trim(),
+        department: state.profile.department.trim(),
+        email: state.profile.email.trim(),
+        score: score,
+        maxScore: 100,
+        percentage: Math.max(0, score),
+        summary: parts.join(' | '),
+        details: state.gapC ? 'Gap: ' + state.gapC : 'No gap note entered',
+        source: 'github-pages'
+      }, function (msg) { state.msgC = msg; render(); });
+    }
+
+    function renderD() {
+      var fullName = (state.profile.firstName + ' ' + state.profile.lastName).trim();
+      var html = '<div class="card"><h2>Exercise D: Individual Knowledge Assessment</h2><p class="muted">Individual check covering Modules 1–8 and RA 10173. Your answers are graded immediately and recorded for training follow-up.</p>' +
+        '<div class="grid-2" style="margin-top:14px;align-items:end">' +
+        '<div class="artifact-box" style="margin:0"><strong>Examinee:</strong> ' + esc(fullName ? fullName + ' (' + (state.profile.position || 'Position') + ' · ' + (state.profile.department || 'Department') + ')' : 'Enter your Participant Information above') + '</div>' +
+        '<div class="field"><label>IT Role Track</label><select onchange="state.roleD=this.value" ' + (state.subD ? 'disabled' : '') + '>' +
+        ['System / Network Admin', 'Application Developer', 'IT Support / Service Desk', 'IT Team Lead / Manager', 'DPO / Compliance Representative']
+          .map(function (r) { return '<option ' + (state.roleD === r ? 'selected' : '') + '>' + esc(r) + '</option>'; }).join('') +
+        '</select></div></div></div>';
+
+      var right = 0, topics = {};
+      DATA.assessment.forEach(function (q, idx) {
+        if (!topics[q.moduleTag]) topics[q.moduleTag] = { r: 0, t: 0 };
+        topics[q.moduleTag].t += 1;
+        var picked = state.picksD[q.id];
+        var ok = picked === q.correctIndex;
+        if (ok) { right += 1; topics[q.moduleTag].r += 1; }
+
+        html += '<div class="card"><div class="row"><h3>Q' + String(idx + 1).padStart(2, '0') + ' · ' + esc(q.moduleTag) + '</h3>' +
+          (state.subD ? '<strong style="font-size:13px;color:' + (ok ? 'var(--ok-tx)' : 'var(--bad-tx)') + '">' + (ok ? 'Correct' : 'Incorrect') + '</strong>' : '') +
+          '</div><p style="font-size:14px;font-weight:600;margin:8px 0 12px">' + esc(q.question) + '</p>';
+
+        q.options.forEach(function (opt, oIdx) {
+          var cls = 'choice-btn';
+          if (state.subD) {
+            if (oIdx === q.correctIndex) cls += ' ok';
+            else if (picked === oIdx) cls += ' bad';
+          } else if (picked === oIdx) cls += ' selected';
+          html += '<button class="' + cls + '" ' + (state.subD ? 'disabled' : '') + ' onclick="state.picksD[\'' + q.id + '\']=' + oIdx + ';render()">' + esc(opt) + '</button>';
+        });
+        if (state.subD) html += '<div class="feedback"><strong>Answer Key:</strong> ' + esc(q.explanation) + '</div>';
+        html += '</div>';
+      });
+
+      if (state.subD) {
+        var pct = Math.round((right / DATA.assessment.length) * 100);
+        var topicCard = '<div class="card"><h3>Topic Mastery Breakdown</h3><div class="grid-2" style="margin-top:10px">' +
+          Object.keys(topics).map(function (t) {
+            var st = topics[t], tp = Math.round((st.r / st.t) * 100);
+            return '<div class="artifact-box" style="margin:0"><div class="row"><strong>' + esc(t) + '</strong><span>' + st.r + '/' + st.t + ' (' + tp + '%)</span></div>' +
+              '<div class="bar-wrap"><div class="bar-fill" style="width:' + tp + '%"></div></div></div>';
+          }).join('') + '</div></div>';
+
+        html = '<div class="score-banner"><div><strong>' + esc(fullName || 'Participant') + ' (' + esc(state.roleD) + ') · Score: ' + right + ' / ' + DATA.assessment.length + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgD) + '</div></div>' +
+          '<button class="btn-secondary" onclick="resetD()">Retake</button></div>' + topicCard + html;
+      } else {
+        var ready = Object.keys(state.picksD).length === DATA.assessment.length;
+        html += '<div class="card">' +
+          (state.warnD ? '<div class="feedback warn" style="margin-top:0;margin-bottom:10px">' + esc(state.warnD) + '</div>' : '') +
+          '<div class="row"><span class="muted">Answered ' + Object.keys(state.picksD).length + ' of ' + DATA.assessment.length + ' questions</span>' +
+          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitD()">Check &amp; Submit Assessment</button></div></div>';
+      }
+      return html;
+    }
+
+    function resetD() { state.picksD = {}; state.subD = false; state.msgD = ''; state.warnD = ''; render(); }
+    function submitD() {
+      var err = validateProfile();
+      if (err) { state.warnD = err; showProfileWarn(err); render(); return; }
+      state.warnD = ''; showProfileWarn('');
+      state.subD = true;
+      var right = 0, topics = {}, qBreakdown = [];
+      DATA.assessment.forEach(function (q, i) {
+        if (!topics[q.moduleTag]) topics[q.moduleTag] = { r: 0, t: 0 };
+        topics[q.moduleTag].t += 1;
+        var ok = state.picksD[q.id] === q.correctIndex;
+        if (ok) { right += 1; topics[q.moduleTag].r += 1; }
+        qBreakdown.push('Q' + (i + 1) + ':' + (ok ? 'OK' : 'X'));
+      });
+      var topicSummary = Object.keys(topics).map(function (t) { return t.split('·')[0].trim() + ':' + topics[t].r + '/' + topics[t].t; }).join(' | ');
+      var pct = Math.round((right / DATA.assessment.length) * 100);
+      state.msgD = 'Grading & sending to Google Sheet...';
+      render();
+      var fullName = (state.profile.firstName.trim() + ' ' + state.profile.lastName.trim()).trim();
+      postSheet({
+        exercise: 'D',
+        respondentName: fullName || 'Anonymous',
+        firstName: state.profile.firstName.trim(),
+        lastName: state.profile.lastName.trim(),
+        position: state.profile.position.trim(),
+        department: state.profile.department.trim(),
+        email: state.profile.email.trim(),
+        role: state.roleD,
+        score: right,
+        maxScore: DATA.assessment.length,
+        percentage: pct,
+        summary: topicSummary,
+        details: qBreakdown.join(' '),
+        source: 'github-pages'
+      }, function (msg) { state.msgD = msg; render(); });
+    }
+
+    function render() {
+      var root = document.getElementById('appRoot');
+      if (state.tab === 'A') root.innerHTML = renderA();
+      else if (state.tab === 'B') root.innerHTML = renderB();
+      else if (state.tab === 'C') root.innerHTML = renderC();
+      else root.innerHTML = renderD();
+    }
+    render();
+  </script>
+</body>
+</html>
