@@ -292,6 +292,18 @@
       state.warnA = ''; state.warnB = ''; state.warnC = ''; state.warnD = '';
       updateProfileBadge();
     }
+
+    function clearProfile() {
+      state.profile = { firstName: '', lastName: '', position: '', department: '', email: '' };
+      try { localStorage.removeItem('cyber_gh_profile'); } catch (e) {}
+      document.getElementById('pfFirst').value = '';
+      document.getElementById('pfLast').value = '';
+      document.getElementById('pfPos').value = '';
+      document.getElementById('pfDept').value = '';
+      document.getElementById('pfEmail').value = '';
+      showProfileWarn('');
+      updateProfileBadge();
+    }
     updateProfileBadge();
 
     function esc(str) {
@@ -413,7 +425,16 @@
       state.flagsA[artId] = list;
       render();
     }
-    function resetA() { state.callsA = {}; state.flagsA = {}; state.subA = false; state.msgA = ''; state.warnA = ''; render(); }
+    function resetA() {
+      state.groupA = 'Group 1';
+      state.callsA = {};
+      state.flagsA = {};
+      state.subA = false;
+      state.msgA = '';
+      state.warnA = '';
+      clearProfile();
+      render();
+    }
     function submitA() {
       var err = validateProfile();
       if (err) { state.warnA = err; showProfileWarn(err); render(); return; }
@@ -504,7 +525,16 @@
       return html;
     }
 
-    function resetB() { state.verdictsB = {}; state.controlsB = {}; state.subB = false; state.msgB = ''; state.warnB = ''; render(); }
+    function resetB() {
+      state.groupB = 'Group 1';
+      state.verdictsB = {};
+      state.controlsB = {};
+      state.subB = false;
+      state.msgB = '';
+      state.warnB = '';
+      clearProfile();
+      render();
+    }
     function submitB() {
       var err = validateProfile();
       if (err) { state.warnB = err; showProfileWarn(err); render(); return; }
@@ -591,7 +621,17 @@
     }
 
     function pickC(stageNum, choiceId) { state.picksC[stageNum] = choiceId; render(); }
-    function resetC() { state.stageC = 1; state.picksC = {}; state.gapC = ''; state.subC = false; state.msgC = ''; state.warnC = ''; render(); }
+    function resetC() {
+      state.groupC = 'Team A';
+      state.stageC = 1;
+      state.picksC = {};
+      state.gapC = '';
+      state.subC = false;
+      state.msgC = '';
+      state.warnC = '';
+      clearProfile();
+      render();
+    }
     function submitC() {
       var err = validateProfile();
       if (err) { state.warnC = err; showProfileWarn(err); render(); return; }
@@ -676,7 +716,15 @@
       return html;
     }
 
-    function resetD() { state.picksD = {}; state.subD = false; state.msgD = ''; state.warnD = ''; render(); }
+    function resetD() {
+      state.roleD = 'System / Network Admin';
+      state.picksD = {};
+      state.subD = false;
+      state.msgD = '';
+      state.warnD = '';
+      clearProfile();
+      render();
+    }
     function submitD() {
       var err = validateProfile();
       if (err) { state.warnD = err; showProfileWarn(err); render(); return; }
