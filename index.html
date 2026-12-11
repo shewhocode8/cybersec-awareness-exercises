@@ -195,14 +195,17 @@
           <h3 style="margin:0">Participant Information (Required)</h3>
           <p class="muted">Enter your details once; they carry across Exercises A–D and are saved with your checked answers.</p>
         </div>
-        <span id="profileBadge" class="sub" style="font-weight:600"></span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span id="profileBadge" class="sub" style="font-weight:600"></span>
+          <button type="button" class="btn-secondary" style="padding:6px 10px;font-size:12px" onclick="clearProfile()">Clear Details</button>
+        </div>
       </div>
       <div class="profile-grid">
-        <div class="field"><label>First Name *</label><input type="text" id="pfFirst" placeholder="e.g., Juan" oninput="setProfile('firstName', this.value)" /></div>
-        <div class="field"><label>Last Name *</label><input type="text" id="pfLast" placeholder="e.g., Dela Cruz" oninput="setProfile('lastName', this.value)" /></div>
-        <div class="field"><label>Position *</label><input type="text" id="pfPos" placeholder="e.g., Systems Admin" oninput="setProfile('position', this.value)" /></div>
-        <div class="field"><label>Department *</label><input type="text" id="pfDept" placeholder="e.g., IT Infrastructure" oninput="setProfile('department', this.value)" /></div>
-        <div class="field"><label>Email Address *</label><input type="email" id="pfEmail" placeholder="e.g., juan@company.com" oninput="setProfile('email', this.value)" /></div>
+        <div class="field"><label>First Name *</label><input type="text" id="pfFirst" autocomplete="off" placeholder="First name" oninput="setProfile('firstName', this.value)" /></div>
+        <div class="field"><label>Last Name *</label><input type="text" id="pfLast" autocomplete="off" placeholder="Last name" oninput="setProfile('lastName', this.value)" /></div>
+        <div class="field"><label>Position *</label><input type="text" id="pfPos" autocomplete="off" placeholder="Position / job title" oninput="setProfile('position', this.value)" /></div>
+        <div class="field"><label>Department *</label><input type="text" id="pfDept" autocomplete="off" placeholder="Department" oninput="setProfile('department', this.value)" /></div>
+        <div class="field"><label>Email Address *</label><input type="email" id="pfEmail" autocomplete="off" placeholder="Work email address" oninput="setProfile('email', this.value)" /></div>
       </div>
       <div id="profileWarn" class="feedback warn" style="display:none"></div>
     </div>
@@ -232,9 +235,9 @@
         department: savedProfile.department || '',
         email: savedProfile.email || ''
       },
-      groupA: 'Group 1', callsA: {}, flagsA: {}, subA: false, msgA: '', warnA: '',
-      groupB: 'Group 1', verdictsB: {}, controlsB: {}, subB: false, msgB: '', warnB: '',
-      groupC: 'Team A', stageC: 1, picksC: {}, gapC: '', subC: false, msgC: '', warnC: '',
+      groupA: '', callsA: {}, flagsA: {}, subA: false, msgA: '', warnA: '',
+      groupB: '', verdictsB: {}, controlsB: {}, subB: false, msgB: '', warnB: '',
+      groupC: '', stageC: 1, picksC: {}, gapC: '', subC: false, msgC: '', warnC: '',
       roleD: 'System / Network Admin', picksD: {}, subD: false, msgD: '', warnD: ''
     };
 
@@ -348,7 +351,7 @@
 
     function renderA() {
       var html = '<div class="card"><div class="row"><div><h2>Exercise A: Phishing &amp; Social Engineering Inspector</h2><p class="muted">Classify each item and tag all valid indicators. Answers are checked and saved to Google Sheets.</p></div>' +
-        '<div class="field" style="max-width:220px"><label>Group Name</label><input type="text" value="' + esc(state.groupA) + '" oninput="state.groupA=this.value" ' + (state.subA ? 'disabled' : '') + '></div></div></div>';
+        '<div class="field" style="max-width:220px"><label>Group Name</label><input type="text" autocomplete="off" placeholder="Group name" value="' + esc(state.groupA) + '" oninput="state.groupA=this.value" ' + (state.subA ? 'disabled' : '') + '></div></div></div>';
 
       var earned = 0, max = 0, correctCalls = 0, details = [];
       DATA.phishing.forEach(function (art, idx) {
@@ -406,14 +409,15 @@
 
       if (state.subA) {
         var pct = Math.round((earned / max) * 100);
-        html = '<div class="score-banner"><div><strong>' + esc(state.groupA) + ' · ' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' · Checked Score: ' + earned + ' / ' + max + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgA) + '</div></div>' +
+        html = '<div class="score-banner"><div><strong>' + esc(state.groupA || 'Group') + ' · ' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' · Checked Score: ' + earned + ' / ' + max + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgA) + '</div></div>' +
           '<button class="btn-secondary" onclick="resetA()">Retake</button></div>' + html;
       } else {
         var ready = Object.keys(state.callsA).length === DATA.phishing.length;
         html += '<div class="card">' +
           (state.warnA ? '<div class="feedback warn" style="margin-top:0;margin-bottom:10px">' + esc(state.warnA) + '</div>' : '') +
           '<div class="row"><span class="muted">Classified ' + Object.keys(state.callsA).length + ' of ' + DATA.phishing.length + ' items</span>' +
-          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitA()">Check &amp; Submit Answers</button></div></div>';
+          '<div style="display:flex;gap:8px"><button class="btn-secondary" onclick="resetA()">Reset</button>' +
+          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitA()">Check &amp; Submit Answers</button></div></div></div>';
       }
       return html;
     }
@@ -426,7 +430,7 @@
       render();
     }
     function resetA() {
-      state.groupA = 'Group 1';
+      state.groupA = '';
       state.callsA = {};
       state.flagsA = {};
       state.subA = false;
@@ -476,7 +480,7 @@
     function renderB() {
       var labels = { allowed: 'Allowed', not_allowed: 'Not Allowed', conditional: 'Allowed with Conditions' };
       var html = '<div class="card"><div class="row"><div><h2>Exercise B: "Is This Allowed?" Scenarios</h2><p class="muted">Select the ruling and governing control for each workplace request.</p></div>' +
-        '<div class="field" style="max-width:220px"><label>Group Name</label><input type="text" value="' + esc(state.groupB) + '" oninput="state.groupB=this.value" ' + (state.subB ? 'disabled' : '') + '></div></div></div>';
+        '<div class="field" style="max-width:220px"><label>Group Name</label><input type="text" autocomplete="off" placeholder="Group name" value="' + esc(state.groupB) + '" oninput="state.groupB=this.value" ' + (state.subB ? 'disabled' : '') + '></div></div></div>';
 
       var earned = 0, max = DATA.allowed.length * 2;
       DATA.allowed.forEach(function (sc, idx) {
@@ -513,20 +517,21 @@
 
       if (state.subB) {
         var pct = Math.round((earned / max) * 100);
-        html = '<div class="score-banner"><div><strong>' + esc(state.groupB) + ' · ' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' · Checked Score: ' + earned + ' / ' + max + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgB) + '</div></div>' +
+        html = '<div class="score-banner"><div><strong>' + esc(state.groupB || 'Group') + ' · ' + esc(state.profile.firstName + ' ' + state.profile.lastName) + ' · Checked Score: ' + earned + ' / ' + max + ' (' + pct + '%)</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgB) + '</div></div>' +
           '<button class="btn-secondary" onclick="resetB()">Retake</button></div>' + html;
       } else {
         var ready = DATA.allowed.every(function (sc) { return state.verdictsB[sc.id] !== undefined && state.controlsB[sc.id] !== undefined; });
         html += '<div class="card">' +
           (state.warnB ? '<div class="feedback warn" style="margin-top:0;margin-bottom:10px">' + esc(state.warnB) + '</div>' : '') +
           '<div class="row"><span class="muted">Completed ' + Object.keys(state.verdictsB).length + ' of ' + DATA.allowed.length + ' scenarios</span>' +
-          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitB()">Check &amp; Submit Answers</button></div></div>';
+          '<div style="display:flex;gap:8px"><button class="btn-secondary" onclick="resetB()">Reset</button>' +
+          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitB()">Check &amp; Submit Answers</button></div></div></div>';
       }
       return html;
     }
 
     function resetB() {
-      state.groupB = 'Group 1';
+      state.groupB = '';
       state.verdictsB = {};
       state.controlsB = {};
       state.subB = false;
@@ -577,10 +582,10 @@
       });
 
       var html = '<div class="card"><div class="row"><div><h2>Exercise C: Interactive Cybersecurity Tabletop ("Operation Nightshift")</h2><p class="muted">Make containment, evidence, and DPO escalation decisions across 4 escalating stages.</p></div>' +
-        '<div class="field" style="max-width:220px"><label>Team Name</label><input type="text" value="' + esc(state.groupC) + '" oninput="state.groupC=this.value" ' + (state.subC ? 'disabled' : '') + '></div></div></div>';
+        '<div class="field" style="max-width:220px"><label>Team Name</label><input type="text" autocomplete="off" placeholder="Team / group name" value="' + esc(state.groupC) + '" oninput="state.groupC=this.value" ' + (state.subC ? 'disabled' : '') + '></div></div></div>';
 
-      html += '<div class="score-banner"><div><strong>' + esc(state.groupC) + ' · Live Tabletop Score: ' + score + ' / 100 pts</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgC || 'Stage ' + state.stageC + ' of 4 active') + '</div></div>' +
-        '<button class="btn-secondary" onclick="resetC()">Restart Tabletop</button></div>';
+      html += '<div class="score-banner"><div><strong>' + esc(state.groupC || 'Team') + ' · Live Tabletop Score: ' + score + ' / 100 pts</strong><div style="font-size:12px;opacity:0.9">' + esc(state.msgC || 'Stage ' + state.stageC + ' of 4 active') + '</div></div>' +
+        '<button class="btn-secondary" onclick="resetC()">Restart / Retake</button></div>';
 
       DATA.tabletop.filter(function (st) { return st.stageNumber <= state.stageC; }).forEach(function (st) {
         var cid = state.picksC[st.stageNumber];
@@ -613,16 +618,18 @@
       if (doneAll) {
         html += '<div class="card"><h3>Tabletop Debrief &amp; Google Sheet Submission</h3><ol style="font-size:13px;padding-left:18px">' +
           DATA.debriefQuestions.map(function (q) { return '<li style="margin-bottom:6px">' + esc(q) + '</li>'; }).join('') +
-          '</ol><div class="field" style="margin-top:10px"><label>Missing Plan / Tooling / Contact Gap (Question 3)</label><input type="text" value="' + esc(state.gapC) + '" oninput="state.gapC=this.value" placeholder="Enter your team debrief note..."></div>' +
+          '</ol><div class="field" style="margin-top:10px"><label>Missing Plan / Tooling / Contact Gap (Question 3)</label><input type="text" autocomplete="off" value="' + esc(state.gapC) + '" oninput="state.gapC=this.value" placeholder="Enter your team debrief note..."></div>' +
           (state.warnC ? '<div class="feedback warn" style="margin-top:10px">' + esc(state.warnC) + '</div>' : '') +
-          '<div style="margin-top:12px"><button class="btn-primary" ' + (state.subC ? 'disabled' : '') + ' onclick="submitC()">' + (state.subC ? 'Submitted to Google Sheet' : 'Submit Tabletop Scorecard') + '</button></div></div>';
+          '<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px"><button class="btn-primary" ' + (state.subC ? 'disabled' : '') + ' onclick="submitC()">' + (state.subC ? 'Submitted to Google Sheet' : 'Submit Tabletop Scorecard') + '</button>' +
+          (state.subC ? '<button class="btn-secondary" onclick="resetC()">Retake Tabletop</button>' : '') +
+          '</div></div>';
       }
       return html;
     }
 
     function pickC(stageNum, choiceId) { state.picksC[stageNum] = choiceId; render(); }
     function resetC() {
-      state.groupC = 'Team A';
+      state.groupC = '';
       state.stageC = 1;
       state.picksC = {};
       state.gapC = '';
@@ -711,7 +718,8 @@
         html += '<div class="card">' +
           (state.warnD ? '<div class="feedback warn" style="margin-top:0;margin-bottom:10px">' + esc(state.warnD) + '</div>' : '') +
           '<div class="row"><span class="muted">Answered ' + Object.keys(state.picksD).length + ' of ' + DATA.assessment.length + ' questions</span>' +
-          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitD()">Check &amp; Submit Assessment</button></div></div>';
+          '<div style="display:flex;gap:8px"><button class="btn-secondary" onclick="resetD()">Reset</button>' +
+          '<button class="btn-primary" ' + (ready ? '' : 'disabled') + ' onclick="submitD()">Check &amp; Submit Assessment</button></div></div></div>';
       }
       return html;
     }
